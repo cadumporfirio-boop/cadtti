@@ -2,3 +2,6 @@
 
 @media(min-width:701px){.hero{padding-top:45px;padding-bottom:40px;min-height:650px}.hero-art{height:550px}.ribbon-tilt{width:105%;max-width:680px}.ribbon-main{max-height:600px;object-fit:contain}.hero-copy{padding-bottom:0}.hero-baseline{margin-top:10px}}
 
+
+.brand-aperture{position:fixed;inset:0;z-index:40;pointer-events:none;will-change:opacity;contain:layout paint}.aperture-surface{display:block;width:100%;height:100%}.aperture-hint{position:absolute;left:50%;bottom:9%;translate:-50% 0;font-size:10px;letter-spacing:2px;color:#b8c7e5;white-space:nowrap}.skip:focus{z-index:60}@media(max-width:700px){.aperture-hint{font-size:9px;bottom:8%}}
+
