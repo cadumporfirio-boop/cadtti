@@ -1,9 +1,13 @@
-# CadTTi — conceito de portfólio
+# Cadentti Labs
 
-Esboço estático de apresentação. Nome provisório CadTTi. Projetos Flux e Orbit são estudos fictícios; a capa Ritmo também é ilustrativa. Não há coleta de dados ou envio de formulários. Contato a definir.
+Site de apresentação da agência, com estudo de caso Ritmo.
 
-Animações com GSAP e ScrollTrigger via jsDelivr; tipografia DM Sans via Google Fonts. A página funciona sem essas dependências, com fonte alternativa e conteúdo visível. Respeita preferência de movimento reduzido. Galeria horizontal nativa com botões, modais nativos com Escape e foco, e layout responsivo.
+- `/`: agência e portfólio, identidade azul.
+- `/projetos/ritmo/`: estudo de caso do Ritmo.
+- `/ritmo/`: apresentação interativa do produto.
 
-Referências de direção: Cuberto e GSAP. Código, composição e ilustrações próprios; nenhum material dessas marcas foi copiado.
+Marca: C em fita, lettering humanista com DM Sans e assinatura labs. Azul principal #245BFF; azul-marinho #08122C. O verde é preservado nas páginas do produto Ritmo.
 
-Caso Ritmo: /projetos/ritmo/. Apresentação independente copiada em /ritmo/. Entrada no portfólio é um link real. Narrativa: abertura, desafio, direção visual, motion, produto, responsividade, implementação, prévia e conversa. Briefing apenas copia para a área de transferência; não envia dados.
+Animações em CSS/JavaScript, com controle de movimento e suporte à preferência do sistema. Fontes locais. SVGs escaláveis. Sem analytics ou formulário de envio. O canal comercial ainda está a definir; os botões de contato informam essa condição.
+
+Publicado pelo GitHub Pages a partir da branch main. Flux e Orbit são estudos fictícios; Ritmo é um projeto em desenvolvimento. Telas ilustrativas estão identificadas. Não há dados pessoais nos arquivos.
