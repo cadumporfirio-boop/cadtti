@@ -17,7 +17,3 @@ Publicado pelo GitHub Pages a partir da branch main. Ritmo é um projeto própri
 - /comercial/: catálogo de soluções web e calculadora de estimativas.
 - Página pública, sem login, analytics ou envio de dados. Configurações são salvas somente no navegador quando solicitado.
 - Sem preços oficiais; hipóteses de horas editáveis. PDF do catálogo disponível na mesma pasta.
-
-## Apresentações dos serviços
-
-A página principal usa composições conceituais originais de sites, sistemas e automações em dispositivos, criadas com IA e identificadas nas legendas. As imagens estão em assets/, otimizadas em JPEG e com carregamento diferido abaixo da primeira seção. Não representam projetos de clientes nem resultados reais.
