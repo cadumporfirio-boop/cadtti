@@ -2,15 +2,15 @@
 
 Site de apresentação da agência, com estudo de caso Ritmo.
 
-- `/`: agência e portfólio, identidade azul profundo e prata.
+- `/`: página institucional clara, serviços web, processo, projeto Ritmo e contato.
 - `/projetos/ritmo/`: estudo de caso do Ritmo.
 - `/ritmo/`: apresentação interativa do produto.
 
 Marca: C em fita, lettering humanista com DM Sans e assinatura labs. Paleta: azul profundo #0B1B3D, azul #1E3A8A, prata #9CA3AF e branco gelo #F5F7FA. Nas superfícies escuras, o símbolo usa sua variante clara. O verde é preservado nas páginas do produto Ritmo.
 
-Animações em CSS/JavaScript, com controle de movimento e suporte à preferência do sistema. Fontes locais. SVGs escaláveis. Sem analytics ou formulário de envio. O canal comercial ainda está a definir; os botões de contato informam essa condição.
+Página principal com fundo branco, navegação responsiva, catálogo público de serviços e botões claros. Fontes locais e SVGs escaláveis. Sem analytics ou envio de formulários. WhatsApp pendente de confirmação do número; a ação atual permite preparar e copiar uma mensagem. A abertura com zoom e os estudos Flux/Orbit não aparecem na nova página.
 
-Publicado pelo GitHub Pages a partir da branch main. Flux e Orbit são estudos fictícios; Ritmo é um projeto em desenvolvimento. Telas ilustrativas estão identificadas. Não há dados pessoais nos arquivos.
+Publicado pelo GitHub Pages a partir da branch main. Ritmo é um projeto próprio em desenvolvimento; a composição ilustrativa está identificada. A página de estudo de caso continua disponível.
 
 ## Catálogo e calculadora
 
