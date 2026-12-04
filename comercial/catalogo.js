@@ -1,53 +1,42 @@
-(function(root){
-  'use strict';
-  const catalog=[
-    {id:'presenca',title:'Sites e presença digital',short:'Apresente o negócio e facilite o contato.',examples:'Landing pages, sites institucionais, portfólios e catálogos digitais.',includes:['Layout adaptado ao celular','Organização de páginas e conteúdo','Contato e chamadas para ação'],review:'Painel de edição, carrinho, pagamentos e produção de conteúdo são itens adicionais.',low:12,high:24},
-    {id:'gestao',title:'Gestão e operação',short:'Organize o trabalho em um só lugar.',examples:'Cadastros, estoque, ordens de serviço, tarefas e processos internos.',includes:['Fluxos de trabalho definidos','Consulta e organização de registros','Telas de acompanhamento'],review:'Permissões, estoque integrado, importação e regras entre módulos precisam de levantamento.',low:32,high:64},
-    {id:'vendas',title:'Vendas e relacionamento',short:'Acompanhe oportunidades e clientes.',examples:'CRM, propostas, funil comercial e histórico de atendimento.',includes:['Etapas do processo comercial','Organização de clientes e oportunidades','Visão de acompanhamento'],review:'Disparos de mensagens, integrações comerciais e geração de documentos dependem do escopo.',low:28,high:56},
-    {id:'agenda',title:'Agendamentos e serviços',short:'Organize horários e disponibilidade.',examples:'Reservas, agendas de profissionais e acompanhamento de atendimentos.',includes:['Regras de horários e disponibilidade','Fluxo de agendamento','Visão dos atendimentos'],review:'Múltiplas unidades, comissões, confirmação automática e cobrança aumentam a complexidade.',low:32,high:64},
-    {id:'dados',title:'Dados e indicadores',short:'Transforme registros em informação útil.',examples:'Dashboards, relatórios, metas e consolidação de planilhas.',includes:['Indicadores definidos com o cliente','Visualização de informações','Filtros e consultas combinados'],review:'Qualidade dos dados, atualização automática, fontes externas e histórico devem ser avaliados.',low:20,high:40},
-    {id:'automacao',title:'Automações e integrações',short:'Conecte ferramentas e reduza tarefas repetitivas.',examples:'Notificações, documentos, atualização de planilhas e conexão entre sistemas.',includes:['Um fluxo com início e fim definidos','Regras de execução acordadas','Registro de falhas e orientação de operação'],review:'Custos das ferramentas, limites das APIs, permissões e tratamento de falhas entram no planejamento.',low:12,high:28},
-    {id:'plataforma',title:'Plataformas e assinaturas',short:'Construa um produto acessado pela internet.',examples:'SaaS, portais de clientes, áreas de membros e plataformas como o Ritmo.',includes:['Primeira versão priorizada','Jornada de uso documentada','Entregas organizadas em etapas'],review:'Planos, pagamentos, isolamento de empresas e permissões não são presumidos; precisam ser especificados.',low:48,high:96}
-  ];
-  // Hours are editable starting hypotheses, not measured productivity or published prices.
-  const extras=[
-    {id:'login',title:'Login e recuperação de acesso',description:'Cadastro, sessão e recuperação de senha.',low:6,high:12,weight:1},
-    {id:'roles',title:'Perfis e permissões',description:'Regras de acesso por função e por registro.',low:8,high:20,weight:2},
-    {id:'api',title:'Uma integração externa',description:'Uma API e um fluxo de comunicação.',low:6,high:18,weight:2},
-    {id:'payment',title:'Pagamentos e recorrência',description:'Um provedor, confirmação e estados de cobrança.',low:12,high:28,weight:3},
-    {id:'admin',title:'Painel de edição',description:'Edição de conteúdo ou administração de registros.',low:8,high:20,weight:1},
-    {id:'import',title:'Importação de dados',description:'Uma origem e um formato, com validação.',low:8,high:24,weight:3},
-    {id:'notify',title:'Notificações automáticas',description:'Um canal e um conjunto de eventos definido.',low:4,high:12,weight:1},
-    {id:'report',title:'Relatórios e exportação',description:'Um conjunto delimitado de consultas e saídas.',low:6,high:16,weight:1},
-    {id:'realtime',title:'Atualização em tempo real',description:'Sincronização de alterações entre sessões.',low:12,high:32,weight:3},
-    {id:'offline',title:'Uso offline no navegador',description:'Gravação local, reconexão e conflitos de dados.',low:20,high:48,weight:4},
-    {id:'tenants',title:'Várias empresas na plataforma',description:'Isolamento de dados e administração por empresa.',low:20,high:48,weight:4}
-  ];
-  function estimate(s){
-    const required=['low','high','rate','qa','docs','reserve','margin','tax','fee','extraCost','floor','hoursDay'];
-    for(const key of required){if(s[key]===''||s[key]===null||s[key]===undefined||!Number.isFinite(Number(s[key])))return {error:'Preencha os campos numéricos para calcular.'};}
-    const n=Object.fromEntries(required.map(k=>[k,Number(s[k])]));
-    if(Object.values(n).some(v=>v<0))return {error:'Os valores não podem ser negativos.'};
-    if(n.high<n.low)return {error:'As horas máximas precisam ser iguais ou maiores que as mínimas.'};
-    if(n.low<=0||n.rate<=0||n.hoursDay<=0)return {error:'Horas de produção, custo por hora e disponibilidade precisam ser maiores que zero.'};
-    if(['qa','docs','reserve','margin','tax','fee'].some(k=>n[k]>100))return {error:'Cada percentual deve ficar entre 0% e 100%.'};
-    const pct=(n.margin+n.tax+n.fee)/100;
-    if(pct>=1)return {error:'Margem + tributos + taxa de recebimento precisam somar menos de 100%.'};
-    const selected=extras.filter(e=>(s.extras||[]).includes(e.id));
-    const sum=k=>selected.reduce((v,e)=>v+Number(s.extraHours?.[e.id]?.[k]??e[k]),0);
-    if(selected.some(e=>{const a=Number(s.extraHours?.[e.id]?.low??e.low),b=Number(s.extraHours?.[e.id]?.high??e.high);return !Number.isFinite(a)||!Number.isFinite(b)||a<0||b<a;}))return {error:'Confira as horas mínimas e máximas dos adicionais.'};
-    const production=[n.low+sum('low'),n.high+sum('high')];
-    const qa=production.map(h=>h*n.qa/100),docs=production.map(h=>h*n.docs/100);
-    const reserve=production.map((h,i)=>(h+qa[i]+docs[i])*n.reserve/100);
-    const total=production.map((h,i)=>h+qa[i]+docs[i]+reserve[i]);
-    const cost=total.map(h=>h*n.rate+n.extraCost);
-    const price=cost.map(c=>Math.max(n.floor,c/(1-pct)));
-    const score=selected.reduce((v,e)=>v+e.weight,0);
-    const complex=Boolean(s.critical)||selected.some(e=>['offline','tenants'].includes(e.id))||score>=8||production[1]>=120;
-    const level=complex?'Complexo':score>=3||production[1]>40?'Intermediário':'Simples';
-    return {production,qa,docs,reserve,total,cost,price,days:total.map(h=>Math.ceil(h/n.hoursDay)),level,complex,selected,percent:pct};
-  }
-  const api={catalog,extras,estimate};
-  if(typeof module!=='undefined'&&module.exports)module.exports=api;
-  else root.CadenttiCommercial=api;
+(function(root){'use strict';
+const categories=[
+{id:'essencial',name:'Páginas essenciais',question:'Apresentar o negócio e receber contatos?',description:'Presença digital sem conta de usuário ou transação.',types:[
+{id:'landing',name:'Landing page',limit:'Uma página, até 8 seções.',includes:['Apresentação da oferta','Botões de contato e formulário simples']},
+{id:'portfolio',name:'Portfólio',limit:'Até 5 páginas e 8 projetos.',includes:['Apresentação profissional','Galeria de projetos e contato']},
+{id:'institucional',name:'Site institucional',limit:'Até 5 páginas.',includes:['Empresa, serviços e contato','Formulário simples de contato']},
+{id:'catalogo',name:'Catálogo digital',limit:'Até 20 itens cadastrados inicialmente.',includes:['Lista e detalhe dos itens','Contato pelo WhatsApp; sem carrinho']}],
+base:['Layout responsivo e identidade do cliente','SEO básico e publicação','Duas rodadas de revisão e orientação'],excludes:'Sem painel de edição, login, agendamento ou pagamento.',upgrade:'Precisa reservar ou solicitar orçamento estruturado? Avalie Sites com funcionalidades.'},
+{id:'funcional',name:'Sites com funcionalidades',question:'Realizar uma ação além do contato?',description:'Um fluxo principal com registros e painel simples.',types:[
+{id:'agenda',name:'Agendamento',limit:'Uma unidade, um profissional e um serviço; sem pagamento.',includes:['Disponibilidade e reserva de horário','Painel de consulta e cancelamento']},
+{id:'orcamento',name:'Solicitação de orçamento',limit:'Um formulário de até 15 campos e um fluxo.',includes:['Envio e armazenamento de solicitações','Painel com consulta e status']},
+{id:'pedidos',name:'Pedidos sem pagamento online',limit:'Até 20 itens e um fluxo de pedido.',includes:['Seleção de itens e envio do pedido','Painel de pedidos; sem checkout']}],
+base:['Layout responsivo, identidade e até 5 páginas','Login de um administrador e recuperação de acesso','Banco de dados e validação dos campos','Duas rodadas de revisão, testes e orientação'],excludes:'Sem checkout, assinatura, comissões, várias unidades ou perfis de cliente.',upgrade:'Carrinho com pagamento entra em Lojas virtuais. Vários processos conectados entram em Sistemas sob medida.'},
+{id:'loja',name:'Lojas virtuais',question:'Vender com carrinho e checkout?',description:'Uma loja com fluxo padrão de venda online.',types:[
+{id:'ecommerce',name:'E-commerce',limit:'Uma loja, até 20 produtos iniciais, um gateway e uma regra de entrega.',includes:['Catálogo, produto e carrinho','Checkout com um provedor','Confirmação pelo retorno do provedor','Painel de produtos e pedidos']}],
+base:['Layout responsivo, identidade e até 5 páginas institucionais','Uma moeda, um idioma e venda avulsa','Login de um administrador','Duas rodadas de revisão, testes do pagamento e orientação'],excludes:'Sem marketplace, assinatura, ERP, comissões ou regras fiscais personalizadas.',upgrade:'Assinatura, múltiplos vendedores ou integração que muda a operação exige Sistemas sob medida.'},
+{id:'sobmedida',name:'Sistemas sob medida',question:'Conectar processos ou criar regras próprias?',description:'Levantamento e proposta por módulos; sem personalização ilimitada.',types:[
+{id:'gestao',name:'Gestão / CRM',limit:'Módulos, usuários e regras definidos no levantamento.',includes:['Mapeamento do processo','Proposta da primeira versão por etapas']},
+{id:'portal',name:'Portal / plataforma SaaS',limit:'Perfis, empresas e cobrança definidos no levantamento.',includes:['Mapeamento de jornadas e permissões','Proposta da primeira versão por etapas']},
+{id:'automacao',name:'Automação / integração',limit:'Origens, destinos, eventos e limites definidos no levantamento.',includes:['Mapeamento de fluxo e dependências','Proposta de execução e acompanhamento']}],
+base:['Levantamento e escopo documentado','Planejamento de testes e entregas','Orçamento aprovado pelos dois sócios'],excludes:'O pacote precifica apenas a descoberta. Desenvolvimento e funcionalidades serão orçados depois.',upgrade:'Não fechar desenvolvimento ou prazo na primeira conversa. Escopo personalizado também tem limites.'}
+];
+const extras=[
+{id:'pagina',name:'Página extra',scope:'Uma página com até 5 seções, no mesmo layout.',allowed:['essencial','funcional','loja']},
+{id:'itens',name:'Cadastro de 10 itens extras',scope:'Textos, preços e imagens fornecidos pelo cliente.',allowed:['catalogo','pedidos','loja']},
+{id:'cms',name:'Painel de conteúdo',scope:'Textos e imagens das páginas contratadas; um administrador.',allowed:['essencial']},
+{id:'profissional',name:'Profissional extra na agenda',scope:'Mesmas regras, sem comissão ou nova unidade.',allowed:['agenda']},
+{id:'frete',name:'Integração padrão de frete',scope:'Um serviço compatível; sem logística própria.',allowed:['loja']},
+{id:'cupom',name:'Cupom de desconto',scope:'Desconto fixo ou percentual; sem fidelidade ou cashback.',allowed:['loja']}
+];
+function quote(typeId,quantities,prices){
+if(Object.values(quantities).some(q=>!Number.isInteger(Number(q))||Number(q)<0||Number(q)>100))return {error:'Use quantidades inteiras entre 0 e 100.'};
+const category=categories.find(c=>c.types.some(t=>t.id===typeId));if(!category)return {error:'Escolha um tipo de projeto.'};
+const type=category.types.find(t=>t.id===typeId),selected=extras.filter(e=>(quantities[e.id]||0)>0);
+if(selected.some(e=>!e.allowed.includes(category.id)&&!e.allowed.includes(type.id)))return {error:'Adicional incompatível com este pacote.'};
+const lines=[{id:type.id,name:category.id==='sobmedida'?'Etapa de descoberta':type.name,quantity:1},...selected.map(e=>({id:e.id,name:e.name,quantity:Number(quantities[e.id])}))];
+if(lines.some(l=>!Number.isInteger(l.quantity)||l.quantity<1||l.quantity>100))return {error:'Use quantidades inteiras entre 1 e 100.'};
+const missing=lines.filter(l=>prices[l.id]===''||prices[l.id]===undefined||!Number.isFinite(Number(prices[l.id]))||Number(prices[l.id])<=0);
+return {category,type,lines:lines.map(l=>({...l,unit:Number(prices[l.id])||0})),missing:missing.map(l=>l.name),total:missing.length?null:lines.reduce((s,l)=>s+Number(prices[l.id])*l.quantity,0)};
+}
+const api={categories,extras,quote};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CadenttiCommercial=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
