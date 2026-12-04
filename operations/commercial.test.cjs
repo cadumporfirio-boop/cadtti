@@ -1,6 +1,15 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {quote,availableExtras,resolve}=require('../comercial/catalogo.js');
+const {parsePrice}=require('../comercial/price-input.js');
+test('inline prices accept BRL, zero and an undefined value without rounding invalid decimals',()=>{
+ assert.deepEqual(parsePrice('R$ 1.250,90'),{cents:125090});
+ assert.deepEqual(parsePrice('1250.90'),{cents:125090});
+ assert.deepEqual(parsePrice('1.250'),{cents:125000});
+ assert.deepEqual(parsePrice('0,00'),{cents:0});
+ assert.deepEqual(parsePrice(''),{cents:null});
+ for(const value of ['-1','12,345','1.000.001,00','abc','Infinity'])assert(parsePrice(value).error);
+});
 test('portfolio offers login; its base does not include login',()=>{
  assert(!resolve('portfolio').covered.has('login'));
  assert(availableExtras('portfolio').some(e=>e.id==='login'));

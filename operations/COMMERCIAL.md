@@ -10,6 +10,10 @@ Novos usuários pré-autorizados podem usar Criar meu acesso. Após confirmaçã
 
 ## Valores
 
+Os valores aparecem ao lado de cada tipo no catálogo, mesmo com o escopo fechado. Administradores clicam no valor para editar em reais, com Salvar e Cancelar no mesmo lugar. Adicionais são apresentados dentro do escopo do serviço e usam o mesmo editor. O mesmo adicional tem um preço compartilhado em todas as aparições. Não existe uma tabela separada de edição.
+
+Editar não altera a simulação antes de salvar. Cancelar não envia UPDATE. O valor anterior permanece em caso de falha ou conflito; o editor preserva o texto para nova tentativa. Campo vazio salva null e volta para Definir valor. Leitores sales visualizam os preços sem botões de edição.
+
 cadentti_commercial_settings tem uma linha main com valores em centavos inteiros BRL. null ou chave ausente significa a definir; zero é gratuito. O navegador apresenta reais. UPDATE exige versão atual, incrementa a versão e registra autor e data. Conflitos não sobrescrevem alterações de outro administrador.
 
 Nenhum preço antigo do armazenamento local é importado silenciosamente. Rascunhos de orçamento são locais, separados por usuário, sem copiar a tabela de preços. A sessão usa sessionStorage e uma chave exclusiva da Cadentti. Preços ficam em memória e são carregados após autenticação e autorização.
